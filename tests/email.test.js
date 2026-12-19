@@ -18,6 +18,7 @@ test('Resend sends the correct email payload', async () => {
         assert.equal(url, 'https://api.resend.com/emails');
         assert.equal(options.method, 'POST');
         assert.equal(options.headers.Authorization, 'Bearer re_test_only');
+        assert.match(options.headers['Idempotency-Key'], /^[a-f0-9-]{36}$/i);
 
         const body = JSON.parse(options.body);
         assert.equal(body.from, env.EMAIL_FROM);
@@ -38,7 +39,7 @@ test('Resend handles API rejection', async (t) => {
     const send = createEmailSender(env, async () => ({
         ok: false,
         status: 429
-    }));
+    }), { wait: async () => {} });
 
     assert.equal(await send('test@example.com', 'Test', 'Message'), false);
 });
@@ -47,7 +48,7 @@ test('Resend handles network failure', async (t) => {
     t.mock.method(console, 'error', () => {});
     const send = createEmailSender(env, async () => {
         throw new Error('Network unavailable');
-    });
+    }, { wait: async () => {} });
 
     assert.equal(await send('test@example.com', 'Test', 'Message'), false);
 });
