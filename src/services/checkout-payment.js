@@ -1,5 +1,6 @@
 'use strict';
 const { confirmCheckoutPayment } = require('../../payment');
+const { paidOrderEmail } = require('../templates/emails');
 function createCheckoutPayment({ Order, PendingCheckout, decrypt, sendEmail }) {
     async function confirm(session) {
         const id = session?.metadata?.pending_checkout_id || session?.metadata?.order_id;
@@ -46,8 +47,12 @@ function createCheckoutPayment({ Order, PendingCheckout, decrypt, sendEmail }) {
             const email = decrypt(result.order.email);
             const name = decrypt(result.order.name) || 'Kliencie';
             if (email) {
-                try { await sendEmail(email, 'Otrzymaliśmy Twoje zamówienie – TeleFix Gliwice',
-                    `Cześć ${name}!\n\nDziękujemy za zakupy. Twoje zamówienie zostało opłacone i trafiło do realizacji.\n\nKwota: ${session.amount_total / 100} zł.\nPozdrawiamy, TeleFix.`); }
+                try {
+                    const message = paidOrderEmail({
+                        name, id, products: result.order.products, total: session.amount_total / 100
+                    });
+                    await sendEmail(email, message.subject, message.text, message.html);
+                }
                 catch { console.error('Nie udało się wysłać potwierdzenia zamówienia.'); }
             }
         }
@@ -62,3 +67,4 @@ function createCheckoutPayment({ Order, PendingCheckout, decrypt, sendEmail }) {
     return { confirm, expire };
 }
 module.exports = { createCheckoutPayment };
+

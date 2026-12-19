@@ -5,6 +5,7 @@ const { safeString } = require('../validators/customer');
 const { getAnalytics } = require('../services/analytics');
 const { updateManualStatus } = require('../services/order-status');
 const { visibleOrders } = require('../services/order-visibility');
+const { statusEmail } = require('../templates/emails');
 function createAdminController({ Order, config, authService, decrypt, sendEmail }) {
     const { ADMIN_LOGIN, ADMIN_PASSWORD } = config;
     const { constantTimeEqual, createAdminToken } = authService;
@@ -57,11 +58,8 @@ function createAdminController({ Order, config, authService, decrypt, sendEmail 
             const order = result.order;
             const clientEmail = decrypt(order.email);
             if (clientEmail && ['Wysłane', 'Zakończone'].includes(status)) {
-                const subject = status === 'Wysłane' ? 'Twoja paczka z TeleFix jest już w drodze!' : 'Zamówienie zrealizowane – dziękujemy!';
-                const message = status === 'Wysłane'
-                    ? `Dobra wiadomość! Twoje zamówienie #${id} zostało wysłane.`
-                    : `Twoje zamówienie #${id} zostało zakończone. Zapraszamy ponownie!`;
-                await sendEmail(clientEmail, subject, message);
+                const message = statusEmail({ id, status });
+                await sendEmail(clientEmail, message.subject, message.text, message.html);
             }
             return res.json({ success: true });
         } catch (error) {
@@ -72,3 +70,4 @@ function createAdminController({ Order, config, authService, decrypt, sendEmail 
     return { login, listOrders, updateStatus, analytics };
 }
 module.exports = { createAdminController };
+

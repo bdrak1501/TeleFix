@@ -1,6 +1,7 @@
 'use strict';
 const { priceCart } = require('../../pricing');
 const { safeString, validEmail, validCustomer } = require('../validators/customer');
+const { manualOrderEmail, tradeInEmail } = require('../templates/emails');
 function createOrderController({ Order, PendingCheckout, stripe, encrypt, sendEmail, catalogService }) {
     async function loadCatalog() {
         try { return await catalogService.getCatalog(); }
@@ -58,8 +59,11 @@ function createOrderController({ Order, PendingCheckout, stripe, encrypt, sendEm
                 phone: encrypt(safeString(body.phone, 30)), address: encrypt(safeString(body.address, 300)),
                 total, products, method: body.method, status: 'Nowe zgłoszenie'
             });
-            await sendEmail(body.email.trim(), 'Zamówienie przyjęte - TeleFix Gliwice',
-                `Cześć ${safeString(body.name, 120)}!\n\nTwoje zamówienie zostało zarejestrowane.\nWartość zamówienia: ${total} zł.`);
+            const message = manualOrderEmail({
+                name: safeString(body.name, 120), id: order._id,
+                products, total, method: body.method
+            });
+            await sendEmail(body.email.trim(), message.subject, message.text, message.html);
             return res.json({ success: true, orderId: String(order._id), total });
         } catch (error) {
             console.error('Błąd manualnego zamówienia:', error.message);
@@ -91,8 +95,13 @@ function createOrderController({ Order, PendingCheckout, stripe, encrypt, sendEm
                 method: `SKUP - ${method}`, status: 'Nowe zgłoszenie'
             });
             if (validEmail(contactEmail) && contactEmail !== 'brak-maila@telefix.pl') {
-                await sendEmail(contactEmail, 'Zgłoszenie skupu zostało przyjęte – TeleFix Gliwice',
-                    `Cześć ${safeString(body.name, 120)}!\n\nOtrzymaliśmy zgłoszenie dotyczące urządzenia ${deviceModel}.\nSzacowana kwota: ${Math.round(estimatedPrice)} zł.\nWybrana forma odbioru: ${method}.\n\nSkontaktujemy się z Tobą w celu sfinalizowania transakcji.\n\nZespół TeleFix Gliwice`);
+                const message = tradeInEmail({
+                    name: safeString(body.name, 120), id: order._id,
+                    deviceModel, estimatedPrice: Math.round(estimatedPrice), method,
+                    memory: safeString(body.storage, 30), condition: safeString(body.condition, 50),
+                    battery: safeString(body.battery, 30)
+                });
+                await sendEmail(contactEmail, message.subject, message.text, message.html);
             }
             return res.json({ success: true, orderId: String(order._id) });
         } catch (error) {
@@ -103,3 +112,4 @@ function createOrderController({ Order, PendingCheckout, stripe, encrypt, sendEm
     return { quoteCart, createCheckout, createManualOrder, createTradeIn };
 }
 module.exports = { createOrderController };
+
