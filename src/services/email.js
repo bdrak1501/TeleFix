@@ -4,8 +4,9 @@
 const nodemailer = require('nodemailer');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
+const { sendResendWithRetry } = require('./resend-retry');
 
-function createEmailSender(env = process.env, request = globalThis.fetch) {
+function createEmailSender(env = process.env, request = globalThis.fetch, retryOptions) {
     const provider = env.EMAIL_PROVIDER || 'smtp';
 
     const transporter = provider === 'smtp' &&
@@ -41,38 +42,22 @@ function createEmailSender(env = process.env, request = globalThis.fetch) {
                     return false;
                 }
 
-                const response = await request(
-                    'https://api.resend.com/emails',
-                    {
-                        method: 'POST',
-                        headers: {
-                            Authorization: `Bearer ${env.RESEND_API_KEY}`,
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            from: env.EMAIL_FROM,
-                            to: [to],
-                            subject,
-                            text,
-                            ...(hasHtml ? { html } : {}),
-                            ...(logo ? { attachments: [{
-                                filename: 'telefix-logo.png',
-                                content: logo.toString('base64'),
-                                content_id: 'telefix-logo',
-                                content_type: 'image/png'
-                            }] } : {})
-                        }),
-                        signal: AbortSignal.timeout(8000),
-                        redirect: 'error'
-                    }
-                );
-
-                if (!response.ok) {
-                    console.error('Resend HTTP:', response.status);
-                    return false;
-                }
-
-                return true;
+                const body = JSON.stringify({
+                    from: env.EMAIL_FROM,
+                    to: [to],
+                    subject,
+                    text,
+                    ...(hasHtml ? { html } : {}),
+                    ...(logo ? { attachments: [{
+                        filename: 'telefix-logo.png',
+                        content: logo.toString('base64'),
+                        content_id: 'telefix-logo',
+                        content_type: 'image/png'
+                    }] } : {})
+                });
+                return await sendResendWithRetry({
+                    request, apiKey: env.RESEND_API_KEY, body
+                }, retryOptions);
             }
 
             if (!transporter) return false;
