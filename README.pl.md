@@ -2,11 +2,11 @@
 
 <img src="docs/portfolio/banner-pl.png" alt="TeleFix — SKLEP, SKUP, SERWIS" width="100%">
 
-[**Strona internetowa**](https://telefixgliwice.pl/) · [**Dokumentacja API**](https://telefix.onrender.com/docs) · [**Wyniki CI**](https://github.com/bdrak1501/TF01/actions/workflows/ci.yml) · [Stan API](https://telefix.onrender.com/health)
+[**Strona internetowa**](https://telefixgliwice.pl/) · [**Dokumentacja API**](https://telefix.onrender.com/docs) · [**Wyniki CI**](https://github.com/bdrak1501/TeleFix/actions/workflows/ci.yml) · [Stan API](https://telefix.onrender.com/health)
 
 [English](README.md) · **Polski**
 
-[![Backend CI](https://github.com/bdrak1501/TF01/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bdrak1501/TF01/actions/workflows/ci.yml)
+[![Backend CI](https://github.com/bdrak1501/TeleFix/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bdrak1501/TeleFix/actions/workflows/ci.yml)
 
 <img src="docs/portfolio/technology-stack.png" alt="JavaScript, Node.js, Express.js, MongoDB, Stripe, Resend, Docker i GitHub Actions" width="100%">
 
@@ -16,7 +16,7 @@
 
 <table>
 <tr>
-<td align="center" width="33%"><h3>72/72</h3><strong>Automatyczne testy</strong><br><a href="https://github.com/bdrak1501/TF01/actions/runs/50518503186">Wynik CI</a></td>
+<td align="center" width="33%"><h3>72/72</h3><strong>Automatyczne testy</strong><br><a href="https://github.com/bdrak1501/TeleFix/actions/workflows/ci.yml">Wynik CI</a></td>
 <td align="center" width="33%"><h3>21</h3><strong>Modeli w katalogu sklepu</strong><br><a href="catalog-variants.json">Warianty produktów</a></td>
 <td align="center" width="33%"><h3>13</h3><strong>Endpointów REST</strong><br><a href="docs/openapi.json">Specyfikacja OpenAPI</a></td>
 </tr>
@@ -255,7 +255,7 @@ sequenceDiagram
 
 **Efekt:** Zmiany można weryfikować przed wdrożeniem. Ostatni dokumentowany przebieg CI zakończył się wynikiem 72/72 testów. Testy automatyczne nie zastępują pełnych testów end-to-end z rzeczywistymi dostawcami.
 
-**Kod i dokumentacja:** [Testy](tests/) · [Workflow CI](.github/workflows/ci.yml) · [Zweryfikowany przebieg CI](https://github.com/bdrak1501/TF01/actions/runs/50518503186/job/155878338498)
+**Kod i dokumentacja:** [Testy](tests/) · [Workflow CI](.github/workflows/ci.yml) · [Wyniki CI](https://github.com/bdrak1501/TeleFix/actions/workflows/ci.yml)
 
 ### 11. Kopie zapasowe i odtwarzanie danych
 
@@ -273,7 +273,7 @@ Szczegóły eksploatacyjne, konfigurację sekretów i procedurę odtwarzania dan
 
 ## Jakość i weryfikacja
 
-**72 testy zakończone powodzeniem, 0 błędów** w Node.js 22 w [GitHub Actions — 19 grudnia 2026](https://github.com/bdrak1501/TF01/actions/runs/50518503186/job/155878338498).
+**72 testy zakończone powodzeniem, 0 błędów** w Node.js 22 w poprzednim zweryfikowanym przebiegu (19 grudnia 2026). [Aktualne wyniki GitHub Actions](https://github.com/bdrak1501/TeleFix/actions/workflows/ci.yml).
 
 <details>
 <summary><strong>Zakres testów automatycznych</strong></summary>
@@ -308,8 +308,8 @@ LCP: 5,0 s. To pojedynczy pomiar laboratoryjny, a nie ciągły benchmark ani dow
 **Wymagania:** Git, Node.js 22 oraz npm.
 
 ```bash
-git clone https://github.com/bdrak1501/TF01.git
-cd TF01
+git clone https://github.com/bdrak1501/TeleFix.git
+cd TeleFix
 npm ci
 npm run check
 npm test
@@ -367,7 +367,7 @@ Pełna [specyfikacja OpenAPI](docs/openapi.json) jest dostępna pod `/openapi.js
 <summary><strong>Struktura repozytorium</strong></summary>
 
 ```text
-TF01/
+TeleFix/
 ├── server.js                # Uruchomienie i połączenie z bazą
 ├── src/
 │   ├── app.js               # Fabryka aplikacji Express

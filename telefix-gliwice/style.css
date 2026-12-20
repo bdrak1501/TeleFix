@@ -1075,7 +1075,7 @@ body {
 .about-section {
   text-align: center;
   padding: 60px 20px;
-  background: #f6f6f6 url('popraw.png') center/cover no-repeat;
+  background: linear-gradient(135deg, #151515, #353535);
 }
 
 .about-header h2 {

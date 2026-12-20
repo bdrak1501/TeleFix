@@ -8,6 +8,7 @@ Updated 20 December 2026.
 - `stacjonarnie4.png`: newly generated illustration of parcels in a delivery van.
 - `stacjonarnie1.png` and `stacjonarnie2.png`: screenshots of the live TeleFix phone estimator, cropped and resized.
 - `catalog.jpg`, `trade-in.jpg`, `repair.jpg`: screenshots of the live storefront on 20 December 2026. Prices and availability are illustrative of the state at capture time.
-- Existing TeleFix branding, diagrams, generic color swatches, and other pre-existing assets are outside this replacement set; their ownership or licensing is not independently verified by this document.
+- `kim-jestesmy.png` and `produkty/foka1.png`: original photographs supplied by TeleFix; ownership confirmed by the project owner.
+- Existing TeleFix branding, portfolio diagrams and generic color swatches are retained; ownership or licensing is not independently verified by this document.
 
 Apple and iPhone are trademarks of their respective owner. TeleFix is an independent business. This record documents the sources of the replacements, not a legal clearance or a statement of exclusive copyright ownership.
