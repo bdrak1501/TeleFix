@@ -32,6 +32,8 @@
 </tr>
 </table>
 
+The storefront screenshots were captured from the live TeleFix site on 20 December 2026. Phone images are AI-generated illustrations, not photographs of individual stock units. [Image provenance](docs/portfolio/ASSET_SOURCES.md).
+
 _Screenshots from the live public website, captured on 19 December 2026. Select an image to view it at full size. Prices and availability may change._
 
 [Open storefront](https://telefixgliwice.pl/#sklep) · [Open trade-in estimator](https://telefixgliwice.pl/wycen.html) · [Estimate repair cost](https://telefixgliwice.pl/#serwis)
@@ -402,3 +404,4 @@ Current boundaries are intentional and documented: trade-in estimates require ma
 [Visit TeleFix](https://telefixgliwice.pl/) · [Explore the API](https://telefix.onrender.com/docs) · [Polska wersja](README.pl.md)
 
 </div>
+
