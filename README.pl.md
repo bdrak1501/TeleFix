@@ -32,6 +32,8 @@
 </tr>
 </table>
 
+Zrzuty pochodzą z działającej strony TeleFix (20 grudnia 2026 r.). Grafiki telefonów to ilustracje wygenerowane przez AI, a nie zdjęcia konkretnych egzemplarzy z magazynu. [Pochodzenie grafik](docs/portfolio/ASSET_SOURCES.md).
+
 _Zrzuty publicznej, wdrożonej strony z 19 grudnia 2026 r. Kliknij obraz, aby zobaczyć pełny rozmiar. Ceny i dostępność mogą ulec zmianie._
 
 [Otwórz sklep](https://telefixgliwice.pl/#sklep) · [Wyceń telefon](https://telefixgliwice.pl/wycen.html) · [Wyceń naprawę](https://telefixgliwice.pl/#serwis)
@@ -402,3 +404,4 @@ Obecny zakres ma jasno określone ograniczenia: wyceny skupu wymagają ręcznej 
 [Odwiedź TeleFix](https://telefixgliwice.pl/) · [Zobacz API](https://telefix.onrender.com/docs) · [English version](README.md)
 
 </div>
+
